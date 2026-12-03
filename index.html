@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,12 +103,89 @@
     .hero {
       min-height: 650px;
       display: grid;
-      grid-template-columns: 1.2fr .8fr;
+      grid-template-columns: 1.05fr .95fr;
       align-items: center;
       gap: 50px;
       padding-top: 65px;
       padding-bottom: 75px;
     }
+
+    /* Abstract geometric artwork — CSS shapes, no stock or generated images */
+    .hero-art {
+      min-height: 390px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(117, 80, 57, .22);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .hero-art::before { width: 330px; height: 330px; }
+    .hero-art::after { width: 255px; height: 255px; border-style: dashed; }
+
+    .art-sun {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: var(--peach);
+      top: 45px;
+      right: 12%;
+      opacity: .8;
+    }
+
+    .art-disc {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: var(--teal);
+      left: 12%;
+      bottom: 20px;
+      opacity: .88;
+    }
+
+    .art-arch {
+      position: absolute;
+      width: 150px;
+      height: 235px;
+      border: 22px solid var(--rust);
+      border-bottom: 0;
+      border-radius: 100px 100px 0 0;
+      bottom: 45px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: .9;
+    }
+
+    .art-block {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      background: var(--mustard);
+      transform: rotate(18deg);
+      right: 12%;
+      bottom: 65px;
+      box-shadow: 14px 14px 0 rgba(117, 80, 57, .12);
+    }
+
+    .art-spark {
+      position: absolute;
+      color: var(--brown);
+      font-family: var(--serif);
+      font-size: 38px;
+    }
+    .art-spark.one { top: 28px; left: 18%; }
+    .art-spark.two { right: 8%; top: 48%; font-size: 25px; }
 
     .eyebrow {
       display: flex;
@@ -185,79 +261,6 @@
       background: var(--beige);
     }
 
-    /* Decorative hero artwork */
-
-    .hero-art {
-      position: relative;
-      min-height: 420px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .art-circle {
-      width: 310px;
-      height: 310px;
-      border-radius: 50%;
-      background: var(--peach);
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-
-    .art-circle::before {
-      content: "";
-      position: absolute;
-      width: 240px;
-      height: 240px;
-      border: 1px solid rgba(117, 80, 57, .35);
-      border-radius: 50%;
-    }
-
-    .art-center {
-      width: 155px;
-      height: 195px;
-      background: var(--rust);
-      border-radius: 90px 90px 18px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--paper);
-      font-family: var(--serif);
-      font-size: 55px;
-      box-shadow: 18px 20px 0 rgba(117, 80, 57, .13);
-    }
-
-    .art-label {
-      position: absolute;
-      right: 0;
-      bottom: 42px;
-      background: var(--hunter);
-      color: var(--paper);
-      padding: 13px 19px;
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border-radius: 3px;
-    }
-
-    .art-star {
-      position: absolute;
-      top: 20px;
-      right: 40px;
-      color: var(--mustard);
-      font-size: 55px;
-    }
-
-    .art-dot {
-      position: absolute;
-      bottom: 55px;
-      left: 12px;
-      width: 40px;
-      height: 40px;
-      background: var(--olive);
-      border-radius: 50%;
-    }
 
     /* Section headings */
 
@@ -286,7 +289,6 @@
       font-size: 13px;
       max-width: 300px;
     }
-
     /* Projects */
 
     .projects-section {
@@ -306,79 +308,94 @@
       transition: transform .3s, box-shadow .3s;
     }
 
+    .project-art {
+      height: 125px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-art::before,
+    .project-art::after {
+      content: "";
+      position: absolute;
+    }
+
+    .project-art span {
+      position: absolute;
+      z-index: 2;
+      right: 22px;
+      bottom: 10px;
+      font-family: var(--serif);
+      font-size: 21px;
+      color: rgba(52, 39, 31, .78);
+      letter-spacing: -.5px;
+    }
+
+    .mining-art { background: #d9c5a6; }
+    .mining-art::before {
+      width: 115px; height: 115px; border-radius: 50%;
+      background: #b87943; left: 12%; top: 25px;
+      box-shadow: 75px -18px 0 -25px #e8d9bc, 155px 25px 0 -42px #747b4d;
+    }
+    .mining-art::after {
+      width: 145px; height: 52px; left: 25%; bottom: -12px;
+      background: #755039; transform: skew(-28deg) rotate(-8deg);
+      box-shadow: 22px -30px 0 -12px #a84f2c;
+    }
+
+    .outland-art { background: #c8b7a5; }
+    .outland-art::before {
+      width: 150px; height: 150px; border: 2px solid rgba(52,39,31,.35);
+      transform: rotate(45deg); left: 15%; top: 22px;
+      box-shadow: 0 0 0 18px rgba(52,39,31,.07), 0 0 0 38px rgba(52,39,31,.05);
+    }
+    .outland-art::after {
+      width: 95px; height: 65px; background: #755039;
+      left: 30%; bottom: -10px; transform: skew(-25deg);
+      box-shadow: 32px -28px 0 -13px #a84f2c;
+    }
+
+    .sapphire-art { background: #b8d0ca; }
+    .sapphire-art::before {
+      width: 95px; height: 95px; background: #347d78;
+      left: 18%; top: 14px; transform: rotate(45deg);
+      box-shadow: 0 0 0 17px rgba(52,125,120,.13), 95px 18px 0 -20px #faf5eb;
+    }
+    .sapphire-art::after {
+      width: 190px; height: 2px; background: rgba(52,39,31,.3);
+      left: 12%; bottom: 27px; transform: rotate(-12deg);
+      box-shadow: 0 -12px 0 rgba(52,39,31,.12), 0 12px 0 rgba(52,39,31,.12);
+    }
+
+    .future-art { background: #e7cbb4; }
+    .future-art::before {
+      width: 100px; height: 100px; border: 2px solid #a84f2c;
+      border-radius: 50%; left: 18%; top: 12px;
+      box-shadow: 75px 22px 0 -20px #c6a047, 150px -8px 0 -32px #747b4d;
+    }
+    .future-art::after {
+      width: 130px; height: 2px; background: #a84f2c;
+      left: 24%; bottom: 28px; transform: rotate(22deg);
+    }
+
+    .project-status {
+      margin-top: 18px;
+      padding: 13px 15px;
+      border-left: 3px solid var(--rust);
+      background: rgba(168, 79, 44, .07);
+      color: var(--brown);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .project-status strong { color: var(--rust); }
+
     .project-card:hover {
       transform: translateY(-6px);
       box-shadow: 0 15px 35px rgba(65, 45, 30, .09);
     }
 
-    .project-art {
-      min-height: 245px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-art span {
-      font-family: var(--serif);
-      font-size: clamp(36px, 5vw, 55px);
-      color: rgba(255, 248, 233, .92);
-      text-align: center;
-      line-height: 1.1;
-      position: relative;
-      z-index: 1;
-    }
-
-    .project-art small {
-      position: absolute;
-      bottom: 18px;
-      left: 22px;
-      font-size: 10px;
-      color: rgba(255, 248, 233, .8);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .mining-art {
-      background: linear-gradient(140deg, #8b5836, #c58b51);
-    }
-
-    .mining-art::before {
-      content: "";
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: rgba(255, 220, 155, .18);
-      right: -50px;
-      top: -100px;
-    }
-
-    .outland-art {
-      background: linear-gradient(140deg, #3d4b3c, #77805d);
-    }
-
-    .outland-art::before {
-      content: "";
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      border: 1px solid rgba(255,255,255,.25);
-      transform: rotate(45deg);
-    }
-
-    .minecraft-art {
-      background: linear-gradient(140deg, #46766b, #9a9a60);
-    }
-
-    .minecraft-art::before {
-      content: "";
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      background: rgba(242, 232, 216, .13);
-      transform: rotate(45deg);
-    }
 
     .project-info {
       padding: 26px;
@@ -403,6 +420,33 @@
       color: var(--muted);
       font-size: 13px;
       line-height: 1.8;
+    }
+
+    .project-detail-heading {
+      color: var(--brown);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      margin: 22px 0 6px;
+    }
+
+    .project-details-list {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+      padding-left: 19px;
+      margin-top: 7px;
+    }
+
+    .project-details-list li {
+      padding-left: 3px;
+      margin-bottom: 3px;
+    }
+
+    .inline-project-link {
+      color: var(--rust);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .project-tags {
@@ -552,24 +596,13 @@
         gap: 10px;
       }
 
-      .hero-art {
-        min-height: 350px;
-      }
-
-      .art-circle {
-        width: 260px;
-        height: 260px;
-      }
-
-      .art-circle::before {
-        width: 205px;
-        height: 205px;
-      }
-
-      .art-center {
-        width: 125px;
-        height: 160px;
-      }
+      .hero-art { min-height: 280px; margin-top: 10px; }
+      .hero-art::before { width: 245px; height: 245px; }
+      .hero-art::after { width: 190px; height: 190px; }
+      .art-sun { width: 135px; height: 135px; }
+      .art-disc { width: 160px; height: 160px; }
+      .art-arch { width: 110px; height: 175px; border-width: 16px; }
+      .art-block { width: 58px; height: 58px; }
 
       .section {
         padding: 75px 0;
@@ -596,12 +629,8 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .hero-copy, .hero-art {
+      .hero-copy {
         animation: appear .8s ease both;
-      }
-
-      .hero-art {
-        animation-delay: .15s;
       }
 
       @keyframes appear {
@@ -618,7 +647,7 @@
   </style>
 </head>
 
-<body>
+<body id="top">
 
   <header class="container">
     <nav>
@@ -654,14 +683,13 @@
           <a class="button button-secondary" href="#about">A little about me</a>
         </div>
       </div>
-
-      <div class="hero-art">
-        <div class="art-circle">
-          <div class="art-center">IM</div>
-        </div>
-        <div class="art-star">✳</div>
-        <div class="art-dot"></div>
-        <div class="art-label">Creative by nature</div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-sun"></div>
+        <div class="art-disc"></div>
+        <div class="art-arch"></div>
+        <div class="art-block"></div>
+        <span class="art-spark one">✳</span>
+        <span class="art-spark two">✦</span>
       </div>
     </section>
 
@@ -678,82 +706,166 @@
         <div class="project-grid">
 
           <article class="project-card">
-            <div class="project-art mining-art">
-              <span>Mining<br>Tycoon</span>
-              <small>01 / Roblox</small>
-            </div>
+            <div class="project-art mining-art" aria-hidden="true"><span>01 / Mining</span></div>
             <div class="project-info">
               <div class="project-category">Game Development · Roblox</div>
               <h3>Mining Tycoon</h3>
               <p>
-                A mining-focused tycoon experience featuring resource
-                progression, machinery, automation, vehicles and a
-                pet-based upgrade system.
+                An open-world mining simulator built around a connected progression loop:
+                explore the world, mine increasingly valuable resources, earn Coins, and
+                reinvest those earnings into better equipment, plot machinery and pets.
+                Players begin with a wooden pickaxe and their own plot, then work toward
+                reaching more challenging mining locations and building a more efficient
+                operation.
               </p>
+              <h4 class="project-detail-heading">Mining & progression</h4>
+              <p>
+                Ore deposits have health and come in different types, rarities and values.
+                Pickaxes determine both mining damage and which deposits a player is able
+                to mine, making equipment upgrades an important part of progression.
+                The world is made up of islands: players begin on the starting island, and
+                rebirthing unlocks a ferry to the next island.
+              </p>
+              <h4 class="project-detail-heading">Plot, pets & exploration</h4>
+              <p>
+                Players purchase machines for their plots to improve ore processing,
+                increase ore value and make selling less manual. Eggs bought with Coins
+                hatch into pets with different stats, with rarer pets providing stronger
+                bonuses. A pickup truck with a trailer helps transport mined resources;
+                since players can carry only one ore at a time, the vehicle is useful for
+                hauling larger loads and reaching difficult-to-access mining spots.
+              </p>
+              <h4 class="project-detail-heading">Systems implemented</h4>
+              <ul class="project-details-list">
+                <li>Open-world map, ore spawning and deposit health</li>
+                <li>Mining, pickaxe upgrades and equipment-gated ore</li>
+                <li>Ore selling, Coins economy and player-owned plots</li>
+                <li>Purchasable machinery, ore processing and value multipliers</li>
+                <li>Egg hatching, pet inventory and pet stats</li>
+                <li>Vehicle exploration, player-data saving and UI systems</li>
+              </ul>
               <div class="project-tags">
                 <span class="tag">Roblox Studio</span>
                 <span class="tag">Luau</span>
                 <span class="tag">Game Systems</span>
+                <span class="tag">Progression Design</span>
               </div>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-art outland-art">
-              <span>PROJECT:<br>OUTLAND</span>
-              <small>02 / UEFN</small>
-            </div>
+            <div class="project-art outland-art" aria-hidden="true"><span>02 / Outland</span></div>
             <div class="project-info">
-              <div class="project-category">Game Development · Fortnite</div>
+              <div class="project-category">Game Development · Fortnite / UEFN</div>
               <h3>PROJECT: OUTLAND</h3>
               <p>
-                An extraction shooter concept focused on PvPvE combat,
-                tactical looting, persistent progression and a
-                dangerous industrial world.
+                PROJECT: OUTLAND is an early-stage, heavily work-in-progress extraction
+                shooter being developed in UEFN. Its central idea is to combine seeded
+                generation with raid-based looting, letting each raid world be generated
+                from a seed rather than relying on one fixed layout.
+              </p>
+              <h4 class="project-detail-heading">Seeded raid worlds</h4>
+              <p>
+                The project is being designed around generated environments that give
+                raids their own layouts. Exploration is driven by searching the world for
+                lootable objects rather than simply following a fixed sequence of rooms
+                or rewards.
+              </p>
+              <h4 class="project-detail-heading">Loot generation & interaction</h4>
+              <p>
+                Players can search containers and furnishings including crates, cabinets,
+                drawers and lockers. Loot entries have individual weights. When an
+                interactable is opened, those weights are rolled to determine the items
+                generated, which are then presented in an in-game UI for the player to
+                inspect and take.
+              </p>
+              <h4 class="project-detail-heading">Extraction & persistent stash</h4>
+              <p>
+                Extraction is available at any point during a raid. Players can leave with
+                the items they have collected, then place those items into their stash to
+                keep them safe for future runs. The project is still in a very early
+                development state, so this portfolio describes its current design and
+                systems without presenting it as a finished release.
               </p>
               <div class="project-tags">
                 <span class="tag">UEFN</span>
                 <span class="tag">Verse</span>
-                <span class="tag">Game Design</span>
+                <span class="tag">Seeded Generation</span>
+                <span class="tag">Loot Systems</span>
+                <span class="tag">Extraction Shooter</span>
               </div>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-art minecraft-art">
-              <span>Sapphire<br>SMP</span>
-              <small>03 / Minecraft</small>
-            </div>
+            <div class="project-art sapphire-art" aria-hidden="true"><span>03 / Sapphire</span></div>
             <div class="project-info">
               <div class="project-category">Server Development · Minecraft</div>
               <h3>SapphireSMP</h3>
               <p>
-                A survival multiplayer server project focused on
-                custom gameplay, server optimization, player
-                experience and economy systems.
+                SapphireSMP is a Java Edition shop-survival server built around a
+                player-run economy, custom gameplay and a connected set of in-game,
+                Discord and web services. The server runs more than 30 plugins, alongside
+                custom systems and ongoing development focused on player experience,
+                administration, security and performance.
               </p>
+              <h4 class="project-detail-heading">Economy & player systems</h4>
+              <p>
+                The server includes player payments, a shop, orders and an auction house,
+                plus custom items and tools. Development work recorded in the update log
+                includes item search and order-completion feedback, auction purchase
+                confirmations, item-expiry handling, correct stacking for items including
+                spawners, and controls for economy values. Player-facing systems also
+                include teams with invites, promotions, removals, customizable name
+                colours and PvP toggles, as well as ranks, kits, playtime rewards and
+                rank-specific cosmetic features.
+              </p>
+              <h4 class="project-detail-heading">Gameplay & server protection</h4>
+              <p>
+                Additional features include minigames such as Uno and Connect 4, parkour
+                integration, custom spawners, teleport and home systems, leaderboards,
+                holograms and custom mining areas. The update history also documents work
+                on anti-cheat consistency, anti-auto-totem checks, custom-item dupe
+                detection, advanced dupe logging, item-spawn logging, heart obfuscation
+                and anti-xray improvements, alongside server performance optimization.
+              </p>
+              <h4 class="project-detail-heading">Discord & web integration</h4>
+              <p>
+                The project extends beyond the Minecraft server: a Discord bot provides
+                in-game chat integration, rich presence, role assignment and support
+                tickets with transcripts. A dedicated website is also live at
+                <a class="inline-project-link" href="https://sapphiresmp.online/" target="_blank" rel="noopener noreferrer">sapphiresmp.online</a>,
+                with secure connections, and the project includes a Tebex webstore.
+              </p>
+              <div class="project-status">
+                <strong>Server status:</strong> SapphireSMP was shut down on November 14, 2026 at 11:02 AM
+                while I figure out the next steps for the server.
+              </div>
               <div class="project-tags">
-                <span class="tag">Minecraft</span>
+                <span class="tag">Minecraft Java</span>
                 <span class="tag">Paper</span>
                 <span class="tag">Java</span>
+                <span class="tag">Plugin Development</span>
+                <span class="tag">Discord Integration</span>
+                <span class="tag">Server Optimization</span>
               </div>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-art" style="background:linear-gradient(140deg,#a66d4c,#d7a878)">
-              <span>More to<br>come.</span>
-              <small>04 / In progress</small>
-            </div>
+            <div class="project-art future-art" aria-hidden="true"><span>04 / Next</span></div>
             <div class="project-info">
               <div class="project-category">Experiments & Development</div>
               <h3>Future projects</h3>
               <p>
-                Always exploring new ideas, learning new technologies
-                and finding better ways to build interactive experiences.
+                A space for experiments, prototypes and future work. I continue exploring
+                new ideas, learning technologies across different development platforms
+                and testing approaches to gameplay, systems and interactive experiences.
+                More projects will be added here as they become ready to share.
               </p>
               <div class="project-tags">
                 <span class="tag">Experimentation</span>
+                <span class="tag">Prototyping</span>
                 <span class="tag">Learning</span>
               </div>
             </div>
