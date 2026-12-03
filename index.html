@@ -357,6 +357,18 @@
       box-shadow: 32px -28px 0 -13px #a84f2c;
     }
 
+    .horde-art { background: #b9aa8d; }
+    .horde-art::before {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: #a84f2c; left: 14%; top: 18px;
+      box-shadow: 78px 16px 0 -22px #747b4d, 150px -6px 0 -38px #347d78;
+    }
+    .horde-art::after {
+      width: 160px; height: 2px; background: rgba(52,39,31,.35);
+      left: 12%; bottom: 30px; transform: rotate(-9deg);
+      box-shadow: 0 -14px 0 rgba(52,39,31,.13), 0 14px 0 rgba(52,39,31,.13);
+    }
+
     .sapphire-art { background: #b8d0ca; }
     .sapphire-art::before {
       width: 95px; height: 95px; background: #347d78;
@@ -706,99 +718,101 @@
         <div class="project-grid">
 
           <article class="project-card">
-            <div class="project-art mining-art" aria-hidden="true"><span>01 / Mining</span></div>
+            <div class="project-art horde-art" aria-hidden="true"><span>01 / Horde</span></div>
             <div class="project-info">
-              <div class="project-category">Game Development · Roblox</div>
-              <h3>Mining Tycoon</h3>
+              <div class="project-category">Game Development · Fortnite / UEFN</div>
+              <h3>SurviveTheHord</h3>
               <p>
-                An open-world mining simulator built around a connected progression loop:
-                explore the world, mine increasingly valuable resources, earn Coins, and
-                reinvest those earnings into better equipment, plot machinery and pets.
-                Players begin with a wooden pickaxe and their own plot, then work toward
-                reaching more challenging mining locations and building a more efficient
-                operation.
+                SurviveTheHord is a co-op horde-survival experience built in UEFN. Players
+                spawn with nothing, gather rocks and plant fibres, craft tools, establish a
+                base and raid points of interest for better loot, all while surviving a
+                day/night cycle that makes nights considerably more dangerous. The world
+                itself is procedurally generated from a seed, which is one of the project's
+                central technical achievements given UEFN's device-driven constraints.
               </p>
-              <h4 class="project-detail-heading">Mining & progression</h4>
+              <h4 class="project-detail-heading">Procedural world generation</h4>
               <p>
-                Ore deposits have health and come in different types, rarities and values.
-                Pickaxes determine both mining damage and which deposits a player is able
-                to mine, making equipment upgrades an important part of progression.
-                The world is made up of islands: players begin on the starting island, and
-                rebirthing unlocks a ferry to the next island.
+                Worlds are built from a seed using a custom integer-based, multi-layer
+                value-noise system written in Verse. Five biomes — Pine Forest, Burnt
+                Forest, Desert, Snow and Wasteland — are arranged in rings around a central
+                Pine Forest, with noise-distorted boundaries so the rings don't read as
+                perfect circles. Terrain is constructed from chunked tiles using shared
+                grid-corner heights to prevent gaps, with mountains generated as irregular
+                cone-shaped peaks. Trees, rocks, grass and debris are placed procedurally
+                with deterministic positioning, randomised rotation, scale and offsets.
               </p>
-              <h4 class="project-detail-heading">Plot, pets & exploration</h4>
+              <h4 class="project-detail-heading">Streaming & performance</h4>
               <p>
-                Players purchase machines for their plots to improve ore processing,
-                increase ore value and make selling less manual. Eggs bought with Coins
-                hatch into pets with different stats, with rarer pets providing stronger
-                bonuses. A pickup truck with a trailer helps transport mined resources;
-                since players can carry only one ore at a time, the vehicle is useful for
-                hauling larger loads and reaching difficult-to-access mining spots.
+                To stay within UEFN's limits, the generator streams the world in chunks:
+                nearby chunks receive detailed terrain, distant chunks use simplified
+                geometry, and flat distant areas are merged into larger blocks to reduce
+                prop counts. Terrain is generated in small batches across multiple ticks,
+                calculations are cached and reused, and chunks and their props are unloaded
+                gradually as players move. Each chunk also retains a record of its trees and
+                rocks so the zombie system can navigate around them.
+              </p>
+              <h4 class="project-detail-heading">Zombie AI & spawning</h4>
+              <p>
+                Zombie populations are managed per chunk, scaled by biome (Wasteland at
+                2.0x, Snow at 0.6x, others between) and doubled at night. Zombies spawn
+                between 30–65m from the nearest player, with a 120-second cooldown per
+                chunk and a configurable world cap. A separate wandering-horde system
+                spawns 3–6 zombies every ~4 minutes (roughly doubled in frequency and
+                +50% in size at night) that march toward an offset destination and only
+                switch to chasing after detecting a player. Detection combines a 28m
+                directional sight cone with a 9m all-round hearing radius; on losing the
+                player, a zombie searches for up to 10 seconds before returning to wandering.
+              </p>
+              <h4 class="project-detail-heading">Custom movement</h4>
+              <p>
+                Rather than relying on standard character navigation, zombie movement is
+                driven manually: continuous turning toward a desired direction, acceleration
+                and deceleration, 16-direction obstacle steering that slides around trees
+                and rocks, stuck detection with automatic recovery, and ground-height
+                sampling with pitch/roll adjustment so zombies tilt with slopes.
+              </p>
+              <h4 class="project-detail-heading">Persistence & world state</h4>
+              <p>
+                World data is stored via Verse persistable classes and weak maps. The saved
+                world includes its seed, co-op setting, difficulty, day and recorded world
+                changes; player positions are autosaved every 15 seconds and restored on
+                rejoin if they belong to the current seed. Players can enter a custom
+                nine-digit seed through the main menu or select RANDOM, which generates a
+                seed between 1 and 999,999,999. Returning to an existing world loads its
+                original seed, and RESET DATA wipes the saved world, player position and
+                inventory together. A co-op host leaving saves and closes the world.
               </p>
               <h4 class="project-detail-heading">Systems implemented</h4>
               <ul class="project-details-list">
-                <li>Open-world map, ore spawning and deposit health</li>
-                <li>Mining, pickaxe upgrades and equipment-gated ore</li>
-                <li>Ore selling, Coins economy and player-owned plots</li>
-                <li>Purchasable machinery, ore processing and value multipliers</li>
-                <li>Egg hatching, pet inventory and pet stats</li>
-                <li>Vehicle exploration, player-data saving and UI systems</li>
+                <li>Seeded procedural terrain, biome rings, mountains and prop placement</li>
+                <li>Chunk streaming, distance-based detail, caching and incremental spawning</li>
+                <li>Chunk- and biome-scaled zombie spawning with night multipliers</li>
+                <li>Wandering hordes with independent movement goals</li>
+                <li>Sight and hearing detection with last-known-position search</li>
+                <li>Custom steering, obstacle avoidance and terrain-following movement</li>
+                <li>Day/night cycle with persistent time and compass HUD</li>
+                <li>Custom inventory, hotbar, sprint and health bars</li>
+                <li>Item drop, move, split and scrap interactions</li>
+                <li>Persistent worlds, seeds, player positions and world deltas</li>
               </ul>
-              <div class="project-tags">
-                <span class="tag">Roblox Studio</span>
-                <span class="tag">Luau</span>
-                <span class="tag">Game Systems</span>
-                <span class="tag">Progression Design</span>
+              <div class="project-status">
+                <strong>Status:</strong> Actively in development. World-change replay is
+                currently staged through the save system's delta recorder; full application
+                of recorded changes is in progress.
               </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-art outland-art" aria-hidden="true"><span>02 / Outland</span></div>
-            <div class="project-info">
-              <div class="project-category">Game Development · Fortnite / UEFN</div>
-              <h3>PROJECT: OUTLAND</h3>
-              <p>
-                PROJECT: OUTLAND is an early-stage, heavily work-in-progress extraction
-                shooter being developed in UEFN. Its central idea is to combine seeded
-                generation with raid-based looting, letting each raid world be generated
-                from a seed rather than relying on one fixed layout.
-              </p>
-              <h4 class="project-detail-heading">Seeded raid worlds</h4>
-              <p>
-                The project is being designed around generated environments that give
-                raids their own layouts. Exploration is driven by searching the world for
-                lootable objects rather than simply following a fixed sequence of rooms
-                or rewards.
-              </p>
-              <h4 class="project-detail-heading">Loot generation & interaction</h4>
-              <p>
-                Players can search containers and furnishings including crates, cabinets,
-                drawers and lockers. Loot entries have individual weights. When an
-                interactable is opened, those weights are rolled to determine the items
-                generated, which are then presented in an in-game UI for the player to
-                inspect and take.
-              </p>
-              <h4 class="project-detail-heading">Extraction & persistent stash</h4>
-              <p>
-                Extraction is available at any point during a raid. Players can leave with
-                the items they have collected, then place those items into their stash to
-                keep them safe for future runs. The project is still in a very early
-                development state, so this portfolio describes its current design and
-                systems without presenting it as a finished release.
-              </p>
               <div class="project-tags">
                 <span class="tag">UEFN</span>
                 <span class="tag">Verse</span>
-                <span class="tag">Seeded Generation</span>
-                <span class="tag">Loot Systems</span>
-                <span class="tag">Extraction Shooter</span>
+                <span class="tag">Procedural Generation</span>
+                <span class="tag">Zombie AI</span>
+                <span class="tag">Persistence</span>
+                <span class="tag">Performance Optimization</span>
               </div>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-art sapphire-art" aria-hidden="true"><span>03 / Sapphire</span></div>
+            <div class="project-art sapphire-art" aria-hidden="true"><span>02 / Sapphire</span></div>
             <div class="project-info">
               <div class="project-category">Server Development · Minecraft</div>
               <h3>SapphireSMP</h3>
@@ -853,7 +867,99 @@
           </article>
 
           <article class="project-card">
-            <div class="project-art future-art" aria-hidden="true"><span>04 / Next</span></div>
+            <div class="project-art mining-art" aria-hidden="true"><span>03 / Mining</span></div>
+            <div class="project-info">
+              <div class="project-category">Game Development · Roblox</div>
+              <h3>Mining Tycoon</h3>
+              <p>
+                An open-world mining simulator built around a connected progression loop:
+                explore the world, mine increasingly valuable resources, earn Coins, and
+                reinvest those earnings into better equipment, plot machinery and pets.
+                Players begin with a wooden pickaxe and their own plot, then work toward
+                reaching more challenging mining locations and building a more efficient
+                operation.
+              </p>
+              <h4 class="project-detail-heading">Mining & progression</h4>
+              <p>
+                Ore deposits have health and come in different types, rarities and values.
+                Pickaxes determine both mining damage and which deposits a player is able
+                to mine, making equipment upgrades an important part of progression.
+                The world is made up of islands: players begin on the starting island, and
+                rebirthing unlocks a ferry to the next island.
+              </p>
+              <h4 class="project-detail-heading">Plot, pets & exploration</h4>
+              <p>
+                Players purchase machines for their plots to improve ore processing,
+                increase ore value and make selling less manual. Eggs bought with Coins
+                hatch into pets with different stats, with rarer pets providing stronger
+                bonuses. A pickup truck with a trailer helps transport mined resources;
+                since players can carry only one ore at a time, the vehicle is useful for
+                hauling larger loads and reaching difficult-to-access mining spots.
+              </p>
+              <h4 class="project-detail-heading">Systems implemented</h4>
+              <ul class="project-details-list">
+                <li>Open-world map, ore spawning and deposit health</li>
+                <li>Mining, pickaxe upgrades and equipment-gated ore</li>
+                <li>Ore selling, Coins economy and player-owned plots</li>
+                <li>Purchasable machinery, ore processing and value multipliers</li>
+                <li>Egg hatching, pet inventory and pet stats</li>
+                <li>Vehicle exploration, player-data saving and UI systems</li>
+              </ul>
+              <div class="project-tags">
+                <span class="tag">Roblox Studio</span>
+                <span class="tag">Luau</span>
+                <span class="tag">Game Systems</span>
+                <span class="tag">Progression Design</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-art outland-art" aria-hidden="true"><span>04 / Outland</span></div>
+            <div class="project-info">
+              <div class="project-category">Game Development · Fortnite / UEFN</div>
+              <h3>PROJECT: OUTLAND</h3>
+              <p>
+                PROJECT: OUTLAND is an early-stage, heavily work-in-progress extraction
+                shooter being developed in UEFN. Its central idea is to combine seeded
+                generation with raid-based looting, letting each raid world be generated
+                from a seed rather than relying on one fixed layout.
+              </p>
+              <h4 class="project-detail-heading">Seeded raid worlds</h4>
+              <p>
+                The project is being designed around generated environments that give
+                raids their own layouts. Exploration is driven by searching the world for
+                lootable objects rather than simply following a fixed sequence of rooms
+                or rewards.
+              </p>
+              <h4 class="project-detail-heading">Loot generation & interaction</h4>
+              <p>
+                Players can search containers and furnishings including crates, cabinets,
+                drawers and lockers. Loot entries have individual weights. When an
+                interactable is opened, those weights are rolled to determine the items
+                generated, which are then presented in an in-game UI for the player to
+                inspect and take.
+              </p>
+              <h4 class="project-detail-heading">Extraction & persistent stash</h4>
+              <p>
+                Extraction is available at any point during a raid. Players can leave with
+                the items they have collected, then place those items into their stash to
+                keep them safe for future runs. The project is still in a very early
+                development state, so this portfolio describes its current design and
+                systems without presenting it as a finished release.
+              </p>
+              <div class="project-tags">
+                <span class="tag">UEFN</span>
+                <span class="tag">Verse</span>
+                <span class="tag">Seeded Generation</span>
+                <span class="tag">Loot Systems</span>
+                <span class="tag">Extraction Shooter</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-art future-art" aria-hidden="true"><span>05 / Next</span></div>
             <div class="project-info">
               <div class="project-category">Experiments & Development</div>
               <h3>Future projects</h3>
