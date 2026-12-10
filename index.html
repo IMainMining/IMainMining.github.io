@@ -3,33 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2e8d8">
+  <meta name="theme-color" content="#FF5500">
   <title>IMainMining — Developer Portfolio</title>
   <meta name="description" content="The personal portfolio of IMainMining. Explore game development, programming and creative projects.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --cream: #f2e8d8;
-      --paper: #faf5eb;
-      --beige: #dfc9aa;
-      --peach: #f1c9b3;
-      --coral: #dc8873;
-      --rust: #a84f2c;
-      --orange: #d77a28;
-      --mustard: #c6a047;
-      --olive: #747b4d;
-      --hunter: #38563d;
-      --teal: #347d78;
-      --brown: #755039;
-      --dark: #34271f;
-      --muted: #887767;
-      --line: rgba(72, 52, 37, .16);
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
+      --white: #FFFFFF;
+      --warm-white: #FFF9F4;
+      --tint: #FFF1E5;
+      --tint-strong: #FFE2C9;
+      --orange: #FF5500;
+      --orange-bright: #FF6B00;
+      --tangerine: #FF8A00;
+      --amber: #FFB020;
+      --coral: #FF784E;
+      --ink: #1F1610;
+      --ink-soft: #4F3E33;
+      --muted: #6E5B4F;
+      --line: rgba(255, 85, 0, 0.18);
+      --line-neutral: rgba(31, 22, 16, 0.08);
+      --display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
 
     * {
@@ -40,13 +40,16 @@
 
     html {
       scroll-behavior: smooth;
+      background: #FCFBF9;
     }
 
     body {
-      background: var(--cream);
-      color: var(--dark);
+      background: transparent;
+      color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
@@ -55,215 +58,291 @@
     }
 
     .container {
-      width: min(1120px, 88%);
+      width: min(1140px, 90%);
       margin: auto;
     }
 
+    /* Animated orange bubble field */
+    #bubble-field {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
     /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line-neutral);
+      transition: box-shadow 0.3s ease;
+    }
 
     nav {
-      height: 82px;
+      height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--line);
     }
 
     .logo {
-      font-weight: 700;
-      font-size: 19px;
-      letter-spacing: -1px;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -0.8px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
     }
 
     .logo span {
-      color: var(--rust);
+      color: var(--orange);
     }
 
     .nav-links {
       display: flex;
       gap: 34px;
       align-items: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--brown);
+      color: var(--ink-soft);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--orange);
+      transition: width 0.2s ease;
+      border-radius: 2px;
     }
 
     .nav-links a:hover {
-      color: var(--rust);
+      color: var(--orange);
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .nav-contact {
-      padding: 10px 19px;
-      border: 1px solid var(--brown);
-      border-radius: 30px;
+      padding: 10px 20px;
+      background: var(--orange);
+      color: var(--white);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 18px rgba(255, 85, 0, 0.24);
+    }
+
+    .nav-contact:hover {
+      background: var(--orange-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(255, 85, 0, 0.34);
     }
 
     /* Hero */
+    .hero-wrap {
+      background: radial-gradient(circle at 85% 20%, rgba(255, 236, 220, 0.85) 0%, rgba(255, 255, 255, 0.4) 60%);
+      border-bottom: 1px solid var(--line-neutral);
+      position: relative;
+    }
 
     .hero {
-      min-height: 650px;
+      min-height: 640px;
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      gap: 50px;
-      padding-top: 65px;
-      padding-bottom: 75px;
+      gap: 56px;
+      padding-top: 72px;
+      padding-bottom: 88px;
     }
 
-    /* Abstract geometric artwork — CSS shapes, no stock or generated images */
-    .hero-art {
-      min-height: 390px;
-      position: relative;
-      display: grid;
-      place-items: center;
+    /* Hero code panel */
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 85, 0, 0.15);
+      border-radius: 16px;
+      box-shadow: 0 32px 64px rgba(255, 85, 0, 0.12), 0 4px 12px rgba(255, 85, 0, 0.05);
       overflow: hidden;
-      isolation: isolate;
+      font-family: var(--mono);
+      font-size: clamp(12px, 1.4vw, 14px);
+      line-height: 2;
+      transform: rotate(-1.2deg);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
     }
 
-    .hero-art::before,
-    .hero-art::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(117, 80, 57, .22);
-      border-radius: 50%;
-      z-index: -1;
+    .hero-panel:hover {
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow: 0 40px 80px rgba(255, 85, 0, 0.18), 0 8px 16px rgba(255, 85, 0, 0.06);
     }
 
-    .hero-art::before { width: 330px; height: 330px; }
-    .hero-art::after { width: 255px; height: 255px; border-style: dashed; }
-
-    .art-sun {
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: var(--peach);
-      top: 45px;
-      right: 12%;
-      opacity: .8;
-    }
-
-    .art-disc {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: var(--teal);
-      left: 12%;
-      bottom: 20px;
-      opacity: .88;
-    }
-
-    .art-arch {
-      position: absolute;
-      width: 150px;
-      height: 235px;
-      border: 22px solid var(--rust);
-      border-bottom: 0;
-      border-radius: 100px 100px 0 0;
-      bottom: 45px;
-      left: 50%;
-      transform: translateX(-50%);
-      opacity: .9;
-    }
-
-    .art-block {
-      position: absolute;
-      width: 78px;
-      height: 78px;
-      background: var(--mustard);
-      transform: rotate(18deg);
-      right: 12%;
-      bottom: 65px;
-      box-shadow: 14px 14px 0 rgba(117, 80, 57, .12);
-    }
-
-    .art-spark {
-      position: absolute;
-      color: var(--brown);
-      font-family: var(--serif);
-      font-size: 38px;
-    }
-    .art-spark.one { top: 28px; left: 18%; }
-    .art-spark.two { right: 8%; top: 48%; font-size: 25px; }
-
-    .eyebrow {
+    .panel-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-transform: uppercase;
+      gap: 8px;
+      padding: 14px 18px;
+      background: rgba(255, 249, 244, 0.85);
+      border-bottom: 1px solid rgba(255, 85, 0, 0.1);
+    }
+
+    .panel-bar i {
+      display: block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #E2D1C3;
+    }
+
+    .panel-bar i:first-child { background: #FF5500; }
+    .panel-bar i:nth-child(2) { background: #FFB020; }
+    .panel-bar i:nth-child(3) { background: #FFB020; opacity: 0.4; }
+
+    .panel-bar em {
+      margin-left: auto;
+      font-style: normal;
+      font-family: var(--sans);
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+
+    .panel-body {
+      padding: 24px 28px 28px;
+      overflow-x: auto;
+    }
+
+    .code-line {
+      white-space: nowrap;
+      color: var(--ink-soft);
+    }
+
+    .code-line.indent {
+      padding-left: 22px;
+    }
+
+    .ck { color: var(--orange); font-weight: 700; }
+    .cn { color: var(--ink); font-weight: 700; }
+    .cp { color: #9C8273; }
+    .cs { color: #E86A1D; }
+    .co { color: #9C8273; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 2px;
-      color: var(--rust);
-      margin-bottom: 26px;
+      color: var(--orange);
+      margin-bottom: 24px;
     }
 
     .eyebrow::before {
       content: "";
-      width: 25px;
-      height: 2px;
-      background: var(--rust);
+      width: 28px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--orange);
     }
 
     h1 {
-      font-family: var(--serif);
-      font-size: clamp(54px, 7vw, 86px);
-      line-height: 1.08;
-      font-weight: 500;
-      letter-spacing: -3px;
+      font-family: var(--display);
+      font-size: clamp(46px, 6.4vw, 76px);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -2.5px;
+      color: var(--ink);
     }
 
     h1 em {
-      color: var(--rust);
-      font-weight: 500;
+      font-style: normal;
+      color: var(--orange);
+      position: relative;
+      display: inline-block;
     }
 
     .hero-description {
       color: var(--muted);
-      max-width: 480px;
-      margin-top: 26px;
-      font-size: 15px;
-      line-height: 1.9;
+      max-width: 500px;
+      margin-top: 28px;
+      font-size: 16.5px;
+      line-height: 1.85;
     }
 
     .hero-actions {
       display: flex;
-      gap: 15px;
+      flex-wrap: wrap;
+      gap: 16px;
       align-items: center;
-      margin-top: 35px;
+      margin-top: 38px;
     }
 
     .button {
-      display: inline-block;
-      padding: 13px 23px;
-      border-radius: 30px;
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 14px;
       font-weight: 700;
-      transition: .25s;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      font-family: var(--sans);
+      border: none;
     }
 
     .button-primary {
-      background: var(--rust);
-      color: var(--paper);
+      background: var(--orange);
+      color: var(--white);
+      box-shadow: 0 12px 28px rgba(255, 85, 0, 0.28);
     }
 
     .button-primary:hover {
-      background: var(--dark);
-      transform: translateY(-3px);
+      background: var(--orange-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(255, 85, 0, 0.38);
     }
 
     .button-secondary {
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--ink);
+      border: 2px solid var(--tint-strong);
+      backdrop-filter: blur(8px);
     }
 
     .button-secondary:hover {
-      background: var(--beige);
+      border-color: var(--orange);
+      background: var(--white);
+      color: var(--orange);
+      transform: translateY(-2px);
     }
 
-
-    /* Section headings */
-
+    /* Section Headings */
     .section {
       padding: 110px 0;
     }
@@ -271,304 +350,470 @@
     .section-heading {
       display: flex;
       justify-content: space-between;
-      align-items: end;
+      align-items: flex-end;
       margin-bottom: 48px;
-      gap: 25px;
+      gap: 24px;
     }
 
     .section-heading h2 {
-      font-family: var(--serif);
-      font-size: clamp(38px, 5vw, 55px);
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: -1px;
+      font-family: var(--display);
+      font-size: clamp(36px, 4.8vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.8px;
+      color: var(--ink);
     }
 
     .section-heading p {
       color: var(--muted);
-      font-size: 13px;
-      max-width: 300px;
+      font-size: 15px;
+      max-width: 360px;
+      line-height: 1.7;
     }
-    /* Projects */
 
+    /* Projects Section */
     .projects-section {
-      background: var(--paper);
+      background: rgba(255, 249, 244, 0.65);
+      border-bottom: 1px solid var(--line-neutral);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--tint-strong);
+      background: var(--white);
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(255, 85, 0, 0.25);
     }
 
     .project-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-      align-items: start; /* Prevents side-by-side cards from stretching to match height */
+      gap: 32px;
+      align-items: start;
     }
 
     .project-card {
-      border: 1px solid var(--line);
-      background: var(--cream);
-      overflow: hidden;
-      transition: transform .3s, box-shadow .3s;
-    }
-
-    .project-art {
-      height: 125px;
       position: relative;
+      border: 1px solid rgba(255, 85, 0, 0.15);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
       overflow: hidden;
-      isolation: isolate;
-      border-bottom: 1px solid var(--line);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 8px 24px rgba(31, 22, 16, 0.04);
     }
 
-    .project-art::before,
-    .project-art::after {
+    .project-card::before {
       content: "";
       position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--amber));
     }
 
-    .project-art span {
-      position: absolute;
-      z-index: 2;
-      right: 22px;
-      bottom: 10px;
-      font-family: var(--serif);
-      font-size: 21px;
-      color: rgba(52, 39, 31, .78);
-      letter-spacing: -.5px;
-    }
+    .project-card:nth-of-type(1)::before { background: linear-gradient(90deg, #FF5500, #FF8A00); }
+    .project-card:nth-of-type(2)::before { background: linear-gradient(90deg, #FF8A00, #FFB020); }
+    .project-card:nth-of-type(3)::before { background: linear-gradient(90deg, #FF6B00, #FF784E); }
+    .project-card:nth-of-type(4)::before { background: linear-gradient(90deg, #FFB020, #FF784E); }
 
-    .mining-art { background: #d9c5a6; }
-    .mining-art::before {
-      width: 115px; height: 115px; border-radius: 50%;
-      background: #b87943; left: 12%; top: 25px;
-      box-shadow: 75px -18px 0 -25px #e8d9bc, 155px 25px 0 -42px #747b4d;
+    .project-card.hidden-card {
+      display: none;
     }
-    .mining-art::after {
-      width: 145px; height: 52px; left: 25%; bottom: -12px;
-      background: #755039; transform: skew(-28deg) rotate(-8deg);
-      box-shadow: 22px -30px 0 -12px #a84f2c;
-    }
-
-    .outland-art { background: #c8b7a5; }
-    .outland-art::before {
-      width: 150px; height: 150px; border: 2px solid rgba(52,39,31,.35);
-      transform: rotate(45deg); left: 15%; top: 22px;
-      box-shadow: 0 0 0 18px rgba(52,39,31,.07), 0 0 0 38px rgba(52,39,31,.05);
-    }
-    .outland-art::after {
-      width: 95px; height: 65px; background: #755039;
-      left: 30%; bottom: -10px; transform: skew(-25deg);
-      box-shadow: 32px -28px 0 -13px #a84f2c;
-    }
-
-    .horde-art { background: #b9aa8d; }
-    .horde-art::before {
-      width: 110px; height: 110px; border-radius: 50%;
-      background: #a84f2c; left: 14%; top: 18px;
-      box-shadow: 78px 16px 0 -22px #747b4d, 150px -6px 0 -38px #347d78;
-    }
-    .horde-art::after {
-      width: 160px; height: 2px; background: rgba(52,39,31,.35);
-      left: 12%; bottom: 30px; transform: rotate(-9deg);
-      box-shadow: 0 -14px 0 rgba(52,39,31,.13), 0 14px 0 rgba(52,39,31,.13);
-    }
-
-    .sapphire-art { background: #b8d0ca; }
-    .sapphire-art::before {
-      width: 95px; height: 95px; background: #347d78;
-      left: 18%; top: 14px; transform: rotate(45deg);
-      box-shadow: 0 0 0 17px rgba(52,125,120,.13), 95px 18px 0 -20px #faf5eb;
-    }
-    .sapphire-art::after {
-      width: 190px; height: 2px; background: rgba(52,39,31,.3);
-      left: 12%; bottom: 27px; transform: rotate(-12deg);
-      box-shadow: 0 -12px 0 rgba(52,39,31,.12), 0 12px 0 rgba(52,39,31,.12);
-    }
-
-    .future-art { background: #e7cbb4; }
-    .future-art::before {
-      width: 100px; height: 100px; border: 2px solid #a84f2c;
-      border-radius: 50%; left: 18%; top: 12px;
-      box-shadow: 75px 22px 0 -20px #c6a047, 150px -8px 0 -32px #747b4d;
-    }
-    .future-art::after {
-      width: 130px; height: 2px; background: #a84f2c;
-      left: 24%; bottom: 28px; transform: rotate(22deg);
-    }
-
-    .project-status {
-      margin-top: 18px;
-      padding: 13px 15px;
-      border-left: 3px solid var(--rust);
-      background: rgba(168, 79, 44, .07);
-      color: var(--brown);
-      font-size: 12px;
-      line-height: 1.7;
-    }
-    .project-status strong { color: var(--rust); }
 
     .project-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 15px 35px rgba(65, 45, 30, .09);
+      border-color: rgba(255, 85, 0, 0.3);
+      box-shadow: 0 24px 48px rgba(255, 85, 0, 0.12), 0 8px 16px rgba(31, 22, 16, 0.04);
     }
 
-
     .project-info {
-      padding: 26px;
+      padding: 36px;
     }
 
     .project-category {
-      color: var(--rust);
+      color: var(--orange);
       text-transform: uppercase;
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      display: block;
     }
 
     .project-info h3 {
-      font-family: var(--serif);
-      font-size: 27px;
-      font-weight: 500;
-      margin: 9px 0;
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin: 0 0 16px;
+      color: var(--ink);
     }
 
     .project-info p {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 14.5px;
       line-height: 1.8;
     }
 
+    /* Collapsible Technical Breakdown */
+    .breakdown-toggle {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--tint-strong);
+      background: var(--warm-white);
+      color: var(--orange);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .breakdown-toggle:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(255, 85, 0, 0.2);
+    }
+
+    .breakdown-toggle .chevron {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 10px;
+    }
+
+    .breakdown-toggle[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .breakdown-panel {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1.5px dashed var(--tint-strong);
+    }
+
+    .breakdown-panel.open {
+      display: block;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .project-detail-heading {
-      color: var(--brown);
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 600;
-      margin: 22px 0 6px;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-detail-heading::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px var(--tint);
+    }
+
+    .project-detail-heading:first-child {
+      margin-top: 0;
     }
 
     .project-details-list {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.85;
-      padding-left: 19px;
-      margin-top: 7px;
+      font-size: 14px;
+      line-height: 1.8;
+      padding-left: 22px;
+      margin-top: 10px;
     }
 
     .project-details-list li {
-      padding-left: 3px;
-      margin-bottom: 3px;
+      padding-left: 6px;
+      margin-bottom: 6px;
+    }
+
+    .project-details-list li::marker {
+      color: var(--orange);
     }
 
     .inline-project-link {
-      color: var(--rust);
+      color: var(--orange);
+      font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .inline-project-link:hover {
+      color: var(--orange-bright);
+    }
+
+    .project-status {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-left: 4px solid var(--orange);
+      border-radius: 0 12px 12px 0;
+      background: var(--tint);
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .project-status strong {
+      color: var(--orange);
+      font-weight: 700;
     }
 
     .project-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 19px;
+      margin-top: 24px;
     }
 
     .tag {
-      padding: 5px 11px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      font-size: 10px;
-      color: var(--brown);
+      padding: 6px 14px;
+      background: var(--warm-white);
+      border: 1px solid var(--tint-strong);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--orange);
+      transition: all 0.2s;
+    }
+    
+    .tag:hover {
+      background: var(--orange);
+      color: var(--white);
+      border-color: var(--orange);
     }
 
-    /* About */
+    /* Minecraft engineering section */
+    .mc-section {
+      background: rgba(255, 255, 255, 0.6);
+      border-bottom: 1px solid var(--line-neutral);
+    }
+
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .mc-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 85, 0, 0.12);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .mc-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 85, 0, 0.3);
+      box-shadow: 0 16px 32px rgba(255, 85, 0, 0.08);
+    }
+
+    .mc-card h3 {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .mc-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* About Section */
+    .about-section {
+      background: rgba(255, 249, 244, 0.8);
+    }
 
     .about-grid {
       display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 100px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 80px;
       align-items: start;
     }
 
     .about-intro {
-      font-family: var(--serif);
-      font-size: 39px;
-      line-height: 1.3;
+      font-family: var(--display);
+      font-size: clamp(34px, 4.2vw, 46px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      color: var(--ink);
     }
 
     .about-intro em {
-      color: var(--rust);
+      font-style: normal;
+      color: var(--orange);
     }
 
     .about-text p {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-      margin-bottom: 18px;
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 24px;
     }
 
     .skills {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 30px;
+      margin-top: 36px;
     }
 
     .skill {
-      background: #e6d8c3;
-      color: var(--brown);
-      padding: 9px 15px;
-      font-size: 11px;
-      border-radius: 3px;
+      background: var(--white);
+      border: 1px solid var(--tint-strong);
+      color: var(--orange);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
     }
 
-    /* Contact */
+    .skill:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 85, 0, 0.2);
+    }
 
+    /* Contact Section */
     .contact-section {
-      background: var(--dark);
-      color: var(--cream);
+      background: linear-gradient(135deg, #FF5500 0%, #FF7A00 100%);
+      color: var(--white);
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
 
     .contact-section .eyebrow {
       justify-content: center;
-      color: #dfaa77;
+      color: var(--white);
     }
 
     .contact-section .eyebrow::before {
-      background: #dfaa77;
+      background: var(--white);
     }
 
     .contact-section h2 {
-      font-family: var(--serif);
-      font-size: clamp(42px, 6vw, 65px);
-      font-weight: 500;
-      line-height: 1.2;
+      font-family: var(--display);
+      font-size: clamp(40px, 5.8vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
     }
 
     .contact-section h2 em {
-      color: #dfaa77;
+      font-style: normal;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.4);
+      text-underline-offset: 10px;
     }
 
     .contact-section p {
-      color: #c3b4a4;
-      font-size: 14px;
-      margin: 22px auto 30px;
-      max-width: 420px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16.5px;
+      margin: 24px auto 40px;
+      max-width: 500px;
     }
 
-    .contact-section .button {
-      background: var(--coral);
-      color: var(--dark);
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
     }
 
-    .contact-section .button:hover {
-      background: var(--cream);
+    .contact-btn-white {
+      background: var(--white);
+      color: var(--orange);
+      box-shadow: 0 12px 28px rgba(31, 22, 16, 0.15);
+    }
+
+    .contact-btn-white:hover {
+      background: var(--warm-white);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(31, 22, 16, 0.25);
+    }
+
+    .contact-btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .contact-btn-outline:hover {
+      background: var(--white);
+      color: var(--orange);
+      border-color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(31, 22, 16, 0.15);
     }
 
     /* Footer */
-
     footer {
-      background: var(--dark);
-      color: #b9a99a;
-      border-top: 1px solid rgba(255,255,255,.12);
-      padding: 25px 0;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--muted);
+      border-top: 1px solid var(--line-neutral);
+      padding: 32px 0;
     }
 
     .footer-inner {
@@ -576,54 +821,48 @@
       justify-content: space-between;
       gap: 20px;
       align-items: center;
-      font-size: 11px;
+      font-size: 13.5px;
+      font-weight: 500;
     }
 
+    .footer-inner a {
+      transition: color 0.2s;
+    }
+    
     .footer-inner a:hover {
-      color: var(--cream);
+      color: var(--orange);
     }
 
     /* Responsive */
-
-    @media (max-width: 760px) {
-      nav {
-        height: auto;
-        padding: 22px 0;
-        align-items: flex-start;
-        gap: 20px;
-        flex-direction: column;
+    @media (max-width: 980px) {
+      .mc-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
+    }
 
-      .nav-links {
-        gap: 18px;
-        flex-wrap: wrap;
-      }
-
-      .nav-contact {
-        display: none;
-      }
-
+    @media (max-width: 820px) {
       .hero {
         grid-template-columns: 1fr;
-        padding-top: 75px;
-        gap: 10px;
+        padding-top: 56px;
+        gap: 48px;
       }
 
-      .hero-art { min-height: 280px; margin-top: 10px; }
-      .hero-art::before { width: 245px; height: 245px; }
-      .hero-art::after { width: 190px; height: 190px; }
-      .art-sun { width: 135px; height: 135px; }
-      .art-disc { width: 160px; height: 160px; }
-      .art-arch { width: 110px; height: 175px; border-width: 16px; }
-      .art-block { width: 58px; height: 58px; }
+      .hero-panel {
+        transform: none;
+      }
+
+      .hero-panel:hover {
+        transform: translateY(-4px);
+      }
 
       .section {
-        padding: 75px 0;
+        padding: 80px 0;
       }
 
       .section-heading {
         align-items: flex-start;
         flex-direction: column;
+        gap: 16px;
       }
 
       .project-grid {
@@ -632,7 +871,26 @@
 
       .about-grid {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .mc-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-info {
+        padding: 28px 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links {
+        gap: 18px;
+      }
+
+      .nav-contact {
+        display: none;
       }
 
       .footer-inner {
@@ -643,18 +901,12 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .hero-copy {
-        animation: appear .8s ease both;
+        animation: appear 0.8s ease both;
       }
 
       @keyframes appear {
-        from {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
       }
     }
   </style>
@@ -662,50 +914,66 @@
 
 <body id="top">
 
-  <header class="container">
-    <nav>
-      <a class="logo" href="#">IMain<span>Mining.</span></a>
-      <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <a class="nav-contact" href="#contact">Let's connect ↗</a>
-    </nav>
+  <canvas id="bubble-field" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#top">IMain<span>Mining.</span></a>
+        <div class="nav-links">
+          <a href="#work">Work</a>
+          <a href="#minecraft">Minecraft</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="nav-contact" href="#contact">Let's connect ↗</a>
+      </nav>
+    </div>
   </header>
 
   <main>
 
-    <section class="container hero">
-      <div class="hero-copy">
-        <div class="eyebrow">Independent Developer</div>
+    <!-- HERO -->
+    <div class="hero-wrap">
+      <section class="container hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Independent Developer</div>
 
-        <h1>
-          Building ideas<br>
-          into <em>experiences.</em>
-        </h1>
+          <h1>
+            Building ideas<br>
+            into <em>experiences.</em>
+          </h1>
 
-        <p class="hero-description">
-          I'm IMainMining, an independent developer passionate about
-          creating interactive worlds, building systems and turning
-          ambitious ideas into reality.
-        </p>
+          <p class="hero-description">
+            I'm IMainMining, an independent developer passionate about
+            creating interactive worlds, building systems and turning
+            ambitious ideas into reality.
+          </p>
 
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore my work ↗</a>
-          <a class="button button-secondary" href="#about">A little about me</a>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore my work ↗</a>
+            <a class="button button-secondary" href="#about">A little about me</a>
+          </div>
         </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-sun"></div>
-        <div class="art-disc"></div>
-        <div class="art-arch"></div>
-        <div class="art-block"></div>
-        <span class="art-spark one">✳</span>
-        <span class="art-spark two">✦</span>
-      </div>
-    </section>
 
+        <div class="hero-panel" aria-hidden="true">
+          <div class="panel-bar">
+            <i></i><i></i><i></i>
+            <em>imainmining.dev</em>
+          </div>
+          <div class="panel-body">
+            <div class="code-line"><span class="ck">const</span> <span class="cn">developer</span> <span class="co">=</span> {</div>
+            <div class="code-line indent"><span class="cp">name</span><span class="co">:</span> <span class="cs">'IMainMining'</span>,</div>
+            <div class="code-line indent"><span class="cp">focus</span><span class="co">:</span> [<span class="cs">'UEFN'</span>, <span class="cs">'Minecraft'</span>, <span class="cs">'Roblox'</span>],</div>
+            <div class="code-line indent"><span class="cp">building</span><span class="co">:</span> <span class="cs">'worlds, systems, servers'</span>,</div>
+            <div class="code-line indent"><span class="cp">status</span><span class="co">:</span> <span class="cs">'always shipping'</span></div>
+            <div class="code-line">};</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PROJECTS -->
     <section class="projects-section section" id="work">
       <div class="container">
         <div class="section-heading">
@@ -716,149 +984,219 @@
           <p>A collection of development projects, experiments and worlds built through curiosity and creativity.</p>
         </div>
 
+        <!-- Category Filter Pills -->
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by platform">
+          <button type="button" class="filter-btn active" data-filter="all">All Projects (4)</button>
+          <button type="button" class="filter-btn" data-filter="uefn">Fortnite / UEFN</button>
+          <button type="button" class="filter-btn" data-filter="minecraft">Minecraft</button>
+          <button type="button" class="filter-btn" data-filter="roblox">Roblox</button>
+        </div>
+
         <div class="project-grid">
 
-          <article class="project-card">
-            <div class="project-art horde-art" aria-hidden="true"><span>01 / Horde</span></div>
+          <!-- 01: SurviveTheHord -->
+          <article class="project-card" data-category="uefn">
             <div class="project-info">
-              <div class="project-category">Game Development · Fortnite / UEFN</div>
+              <span class="project-category">Game Development · Fortnite / UEFN</span>
               <h3>SurviveTheHord</h3>
               <p>
-                SurviveTheHord is a co-op horde-survival experience built in UEFN. Players
-                spawn with nothing, gather rocks and plant fibres, craft tools, establish a
-                base and raid points of interest for better loot, all while surviving a
-                day/night cycle that makes nights considerably more dangerous. The world
-                itself is procedurally generated from a seed, which is one of the project's
-                central technical achievements given UEFN's device-driven constraints.
+                A fully custom, <em>7 Days to Die</em>-style survival experience built from the ground up in UEFN. 
+                It features a massive seeded procedural world, custom pathfinding AI, an intricate 48-effect 
+                survival stat system, a grid-based inventory, and a complete loot and crafting framework — 
+                entirely written in Verse.
               </p>
-              <h4 class="project-detail-heading">Procedural world generation</h4>
-              <p>
-                Worlds are built from a seed using a custom integer-based, multi-layer
-                value-noise system written in Verse. Five biomes — Pine Forest, Burnt
-                Forest, Desert, Snow and Wasteland — are arranged in rings around a central
-                Pine Forest, with noise-distorted boundaries so the rings don't read as
-                perfect circles. Terrain is constructed from chunked tiles using shared
-                grid-corner heights to prevent gaps, with mountains generated as irregular
-                cone-shaped peaks. Trees, rocks, grass and debris are placed procedurally
-                with deterministic positioning, randomised rotation, scale and offsets.
-              </p>
-              <h4 class="project-detail-heading">Streaming & performance</h4>
-              <p>
-                To stay within UEFN's limits, the generator streams the world in chunks:
-                nearby chunks receive detailed terrain, distant chunks use simplified
-                geometry, and flat distant areas are merged into larger blocks to reduce
-                prop counts. Terrain is generated in small batches across multiple ticks,
-                calculations are cached and reused, and chunks and their props are unloaded
-                gradually as players move. Each chunk also retains a record of its trees and
-                rocks so the zombie system can navigate around them.
-              </p>
-              <h4 class="project-detail-heading">Zombie AI & spawning</h4>
-              <p>
-                Zombie populations are managed per chunk, scaled by biome (Wasteland at
-                2.0x, Snow at 0.6x, others between) and doubled at night. Zombies spawn
-                between 30–65m from the nearest player, with a 120-second cooldown per
-                chunk and a configurable world cap. A separate wandering-horde system
-                spawns 3–6 zombies every ~4 minutes (roughly doubled in frequency and
-                +50% in size at night) that march toward an offset destination and only
-                switch to chasing after detecting a player. Detection combines a 28m
-                directional sight cone with a 9m all-round hearing radius; on losing the
-                player, a zombie searches for up to 10 seconds before returning to wandering.
-              </p>
-              <h4 class="project-detail-heading">Custom movement</h4>
-              <p>
-                Rather than relying on standard character navigation, zombie movement is
-                driven manually: continuous turning toward a desired direction, acceleration
-                and deceleration, 16-direction obstacle steering that slides around trees
-                and rocks, stuck detection with automatic recovery, and ground-height
-                sampling with pitch/roll adjustment so zombies tilt with slopes.
-              </p>
-              <h4 class="project-detail-heading">Persistence & world state</h4>
-              <p>
-                World data is stored via Verse persistable classes and weak maps. The saved
-                world includes its seed, co-op setting, difficulty, day and recorded world
-                changes; player positions are autosaved every 15 seconds and restored on
-                rejoin if they belong to the current seed. Players can enter a custom
-                nine-digit seed through the main menu or select RANDOM, which generates a
-                seed between 1 and 999,999,999. Returning to an existing world loads its
-                original seed, and RESET DATA wipes the saved world, player position and
-                inventory together. A co-op host leaving saves and closes the world.
-              </p>
-              <h4 class="project-detail-heading">Systems implemented</h4>
-              <ul class="project-details-list">
-                <li>Seeded procedural terrain, biome rings, mountains and prop placement</li>
-                <li>Chunk streaming, distance-based detail, caching and incremental spawning</li>
-                <li>Chunk- and biome-scaled zombie spawning with night multipliers</li>
-                <li>Wandering hordes with independent movement goals</li>
-                <li>Sight and hearing detection with last-known-position search</li>
-                <li>Custom steering, obstacle avoidance and terrain-following movement</li>
-                <li>Day/night cycle with persistent time and compass HUD</li>
-                <li>Custom inventory, hotbar, sprint and health bars</li>
-                <li>Item drop, move, split and scrap interactions</li>
-                <li>Persistent worlds, seeds, player positions and world deltas</li>
-              </ul>
-              <div class="project-status">
-                <strong>Status:</strong> Actively in development. World-change replay is
-                currently staged through the save system's delta recorder; full application
-                of recorded changes is in progress.
+
+              <button type="button" class="breakdown-toggle" aria-expanded="false" onclick="toggleBreakdown(this)">
+                <span>Read Technical Breakdown</span>
+                <span class="chevron">▼</span>
+              </button>
+
+              <div class="breakdown-panel">
+                <h4 class="project-detail-heading">Procedural World Generation</h4>
+                <p>
+                  The world is generated using a custom integer-based, multi-layer value-noise system. 
+                  It features Voronoi biome patches (Pine Forest, Desert, Snow, Burnt Forest, Wasteland), 
+                  wobbly mountain ranges, and a fully functional road network system that dynamically 
+                  grades terrain and paths highways/gravel roads between towns, POIs, and the player spawn.
+                </p>
+
+                <h4 class="project-detail-heading">Chunk Streaming &amp; Performance</h4>
+                <p>
+                  To handle the massive scale, terrain is streamed in chunks. Nearby chunks receive full-detail 
+                  sloped triangle meshes, while distant chunks use simplified merged geometry to save prop counts. 
+                  Grass is generated using a 7DTD-style per-cell roll and spawned incrementally over multiple ticks 
+                  to prevent server lag. Trees, rocks, and debris are placed deterministically using custom hashes.
+                </p>
+
+                <h4 class="project-detail-heading">Zombie AI &amp; Spawning</h4>
+                <p>
+                  Zombie populations are managed per chunk, scaled by biome and time of day (with a Blood Moon 
+                  event every 7th night). The AI features custom steering: 16-direction obstacle avoidance 
+                  against trees and rocks, terrain-following tilt, stuck detection, and independent wandering hordes. 
+                  Detection uses a 28m sight cone and a 9m hearing radius, complete with a 10-second search behavior 
+                  when a player is lost.
+                </p>
+
+                <h4 class="project-detail-heading">Survival &amp; Status Effects</h4>
+                <p>
+                  A deep survival simulation tracks Food, Water, Temperature (per biome, influenced by campfires 
+                  and clothing), and Radiation. The status effect catalog includes 48 distinct states (Bleeding, 
+                  Infection stages, Broken Legs, Dysentery, Hypothermia, etc.), complete with XP/Leveling, 
+                  5 Attributes, 20 Perks, and a Gamestage/Loot Stage formula that scales loot based on progression.
+                </p>
+
+                <h4 class="project-detail-heading">Inventory &amp; Crafting</h4>
+                <p>
+                  A full 7DTD-style UI: 10-slot hotbar, 9x5 backpack grid, and 4 armor slots. Features category tabs, 
+                  recipe inspection, crafting amounts, and a container window for looting (with "Take All" logic). 
+                  Items are highly configurable, with custom held models, icons, and stack sizes. Placeable objects 
+                  include storage chests, campfires (with fuel and cooking logic), and bedrolls for respawning.
+                </p>
+
+                <h4 class="project-detail-heading">UI &amp; Presentation</h4>
+                <p>
+                  The game features a highly polished UI suite: a custom animated logo intro, a loading screen with 
+                  rotating tips and a spinning zombie head, a main menu with seed keypad entry, a vitals HUD 
+                  (Health, Stamina, Food, Water), and a smooth compass system tracking the day/night cycle. 
+                  Held items dynamically float in front of the player using a custom tracking device.
+                </p>
+
+                <h4 class="project-detail-heading">Systems Implemented</h4>
+                <ul class="project-details-list">
+                  <li>Seeded procedural terrain, biomes, mountains, and road networks</li>
+                  <li>Chunk streaming with distance-based detail and incremental grass spawning</li>
+                  <li>Chunk-scaled zombie spawning, wandering hordes, and Blood Moons</li>
+                  <li>Custom steering AI with obstacle avoidance and slope-following</li>
+                  <li>48-effect survival system (food, water, temperature, radiation)</li>
+                  <li>XP, levels, attributes, perks, and loot-stage scaling</li>
+                  <li>9x5 grid inventory, hotbar, armor slots, and crafting recipes</li>
+                  <li>Container looting, ground items, and placeable entities (chests, campfires)</li>
+                  <li>Custom UI: Logo intro, loading screen, vitals HUD, and compass</li>
+                  <li>Persistent worlds, player positions, and inventory saves</li>
+                </ul>
               </div>
+
+              <div class="project-status">
+                <strong>Status:</strong> Actively in development. Core systems (terrain, AI, survival, inventory) 
+                are fully operational and highly optimized. Currently expanding POI generation and refining 
+                late-game balance.
+              </div>
+
               <div class="project-tags">
                 <span class="tag">UEFN</span>
                 <span class="tag">Verse</span>
                 <span class="tag">Procedural Generation</span>
-                <span class="tag">Zombie AI</span>
-                <span class="tag">Persistence</span>
+                <span class="tag">AI Pathfinding</span>
+                <span class="tag">Survival Mechanics</span>
+                <span class="tag">Custom UI/UX</span>
+                <span class="tag">Loot Systems</span>
                 <span class="tag">Performance Optimization</span>
               </div>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-art sapphire-art" aria-hidden="true"><span>02 / Sapphire</span></div>
+          <!-- 02: SapphireSMP -->
+          <article class="project-card" data-category="minecraft">
             <div class="project-info">
-              <div class="project-category">Server Development · Minecraft</div>
+              <span class="project-category">Server Development · Minecraft</span>
               <h3>SapphireSMP</h3>
               <p>
                 SapphireSMP is a Java Edition shop-survival server built around a
                 player-run economy, custom gameplay and a connected set of in-game,
                 Discord and web services. The server runs more than 30 plugins, alongside
-                custom systems and ongoing development focused on player experience,
-                administration, security and performance.
+                a large body of custom Java plugin work and ongoing development focused on
+                player experience, administration, security and performance.
               </p>
-              <h4 class="project-detail-heading">Economy & player systems</h4>
-              <p>
-                The server includes player payments, a shop, orders and an auction house,
-                plus custom items and tools. Development work recorded in the update log
-                includes item search and order-completion feedback, auction purchase
-                confirmations, item-expiry handling, correct stacking for items including
-                spawners, and controls for economy values. Player-facing systems also
-                include teams with invites, promotions, removals, customizable name
-                colours and PvP toggles, as well as ranks, kits, playtime rewards and
-                rank-specific cosmetic features.
-              </p>
-              <h4 class="project-detail-heading">Gameplay & server protection</h4>
-              <p>
-                Additional features include minigames such as Uno and Connect 4, parkour
-                integration, custom spawners, teleport and home systems, leaderboards,
-                holograms and custom mining areas. The update history also documents work
-                on anti-cheat consistency, anti-auto-totem checks, custom-item dupe
-                detection, advanced dupe logging, item-spawn logging, heart obfuscation
-                and anti-xray improvements, alongside server performance optimization.
-              </p>
-              <h4 class="project-detail-heading">Discord & web integration</h4>
-              <p>
-                The project extends beyond the Minecraft server: a Discord bot provides
-                in-game chat integration, rich presence, role assignment and support
-                tickets with transcripts. A dedicated website is also live at
-                <a class="inline-project-link" href="https://sapphiresmp.online/" target="_blank" rel="noopener noreferrer">sapphiresmp.online</a>,
-                with secure connections, and the project includes a Tebex webstore.
-              </p>
-              <div class="project-status">
-                <strong>Server status:</strong> SapphireSMP was shut down on November 14, 2026 at 11:02 AM
-                while I figure out the next steps for the server.
+
+              <button type="button" class="breakdown-toggle" aria-expanded="false" onclick="toggleBreakdown(this)">
+                <span>Read Technical Breakdown</span>
+                <span class="chevron">▼</span>
+              </button>
+
+              <div class="breakdown-panel">
+                <h4 class="project-detail-heading">Custom plugin development</h4>
+                <p>
+                  The core of the server is a set of custom Java plugins written against the
+                  Paper API. Work spans command frameworks with tab completion, custom event
+                  listeners, inventory-based GUI menus for shops, auctions, kits and team
+                  management, and config-driven systems that can be tuned per world, per rank
+                  or per player without recompiling. Player data — balances, inventories,
+                  homes, playtime, teams and rank progress — is persisted through a
+                  database-backed storage layer so nothing is lost across restarts or crashes.
+                </p>
+
+                <h4 class="project-detail-heading">Economy &amp; player systems</h4>
+                <p>
+                  The server includes player payments, a shop, orders and an auction house,
+                  plus custom items and tools. Development work recorded in the update log
+                  includes item search and order-completion feedback, auction purchase
+                  confirmations, item-expiry handling, correct stacking for items including
+                  spawners, and controls for economy values. A custom item framework attaches
+                  persistent data to items, which lets one system handle spawners, special
+                  tools, cosmetics and rank rewards without special-casing each one.
+                  Player-facing systems also include teams with invites, promotions, removals,
+                  customizable name colours and PvP toggles, as well as ranks, kits, playtime
+                  rewards and rank-specific cosmetic features.
+                </p>
+
+                <h4 class="project-detail-heading">Gameplay content</h4>
+                <p>
+                  Additional features include minigames such as Uno and Connect 4, parkour
+                  integration, custom spawners, teleport and home systems, leaderboards,
+                  holograms and custom mining areas. All of these hook into the same rank and
+                  permission system, so new content can reuse existing infrastructure instead
+                  of introducing a new permission model each time.
+                </p>
+
+                <h4 class="project-detail-heading">Security &amp; moderation</h4>
+                <p>
+                  The update history documents work on anti-cheat consistency, anti-auto-totem
+                  checks, custom-item dupe detection, advanced dupe logging, item-spawn logging,
+                  heart obfuscation and anti-xray improvements. Flagged actions are written to
+                  logs so they can be traced back rather than silently blocked, which makes
+                  staff review and rollbacks far more reliable.
+                </p>
+
+                <h4 class="project-detail-heading">Performance &amp; stability</h4>
+                <p>
+                  Tick time is treated as a feature. Heavy work — database queries, file I/O,
+                  expensive lookups — is moved off the main thread and cached, entity and hopper
+                  behaviour is capped in high-traffic areas, and profiling passes are used to
+                  find hot paths before they become a problem. Scheduled backups and a rollback
+                  path keep mistakes recoverable.
+                </p>
+
+                <h4 class="project-detail-heading">Discord &amp; web integration</h4>
+                <p>
+                  The project extends beyond the Minecraft server: a Discord bot provides
+                  in-game chat integration, rich presence, role assignment and support
+                  tickets with transcripts. A dedicated website was also live at
+                  <a class="inline-project-link" href="https://sapphiresmp.online/" target="_blank" rel="noopener noreferrer">sapphiresmp.online</a>,
+                  with secure connections, and the project included a Tebex webstore.
+                </p>
+
+                <h4 class="project-detail-heading">Systems implemented</h4>
+                <ul class="project-details-list">
+                  <li>Custom Java plugins built on the Paper API</li>
+                  <li>Player payments, shop, order board and auction house</li>
+                  <li>Custom item framework with persistent item data</li>
+                  <li>Teams with invites, promotions, name colours and PvP toggles</li>
+                  <li>Ranks, kits, playtime rewards and cosmetic unlocks</li>
+                  <li>Dupe detection, dupe logging, item-spawn logging and anti-xray</li>
+                  <li>Anti-auto-totem checks and heart obfuscation</li>
+                  <li>Database-backed player data with async persistence</li>
+                  <li>Discord bot with chat bridge, roles and ticket transcripts</li>
+                  <li>Website and Tebex webstore integration</li>
+                </ul>
               </div>
+
+              <div class="project-status">
+                <strong>Server status:</strong> SapphireSMP, along with the sapphiresmp.online website and the Tebex webstore, was shut down on November 14, 2026 at 11:02 AM while I figure out the next steps for the server.
+              </div>
+
               <div class="project-tags">
                 <span class="tag">Minecraft Java</span>
-                <span class="tag">Paper</span>
+                <span class="tag">Paper API</span>
                 <span class="tag">Java</span>
                 <span class="tag">Plugin Development</span>
                 <span class="tag">Discord Integration</span>
@@ -867,10 +1205,10 @@
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-art mining-art" aria-hidden="true"><span>03 / Mining</span></div>
+          <!-- 03: Mining Tycoon -->
+          <article class="project-card" data-category="roblox">
             <div class="project-info">
-              <div class="project-category">Game Development · Roblox</div>
+              <span class="project-category">Game Development · Roblox</span>
               <h3>Mining Tycoon</h3>
               <p>
                 An open-world mining simulator built around a connected progression loop:
@@ -880,32 +1218,43 @@
                 reaching more challenging mining locations and building a more efficient
                 operation.
               </p>
-              <h4 class="project-detail-heading">Mining & progression</h4>
-              <p>
-                Ore deposits have health and come in different types, rarities and values.
-                Pickaxes determine both mining damage and which deposits a player is able
-                to mine, making equipment upgrades an important part of progression.
-                The world is made up of islands: players begin on the starting island, and
-                rebirthing unlocks a ferry to the next island.
-              </p>
-              <h4 class="project-detail-heading">Plot, pets & exploration</h4>
-              <p>
-                Players purchase machines for their plots to improve ore processing,
-                increase ore value and make selling less manual. Eggs bought with Coins
-                hatch into pets with different stats, with rarer pets providing stronger
-                bonuses. A pickup truck with a trailer helps transport mined resources;
-                since players can carry only one ore at a time, the vehicle is useful for
-                hauling larger loads and reaching difficult-to-access mining spots.
-              </p>
-              <h4 class="project-detail-heading">Systems implemented</h4>
-              <ul class="project-details-list">
-                <li>Open-world map, ore spawning and deposit health</li>
-                <li>Mining, pickaxe upgrades and equipment-gated ore</li>
-                <li>Ore selling, Coins economy and player-owned plots</li>
-                <li>Purchasable machinery, ore processing and value multipliers</li>
-                <li>Egg hatching, pet inventory and pet stats</li>
-                <li>Vehicle exploration, player-data saving and UI systems</li>
-              </ul>
+
+              <button type="button" class="breakdown-toggle" aria-expanded="false" onclick="toggleBreakdown(this)">
+                <span>Read Technical Breakdown</span>
+                <span class="chevron">▼</span>
+              </button>
+
+              <div class="breakdown-panel">
+                <h4 class="project-detail-heading">Mining &amp; progression</h4>
+                <p>
+                  Ore deposits have health and come in different types, rarities and values.
+                  Pickaxes determine both mining damage and which deposits a player is able
+                  to mine, making equipment upgrades an important part of progression.
+                  The world is made up of islands: players begin on the starting island, and
+                  rebirthing unlocks a ferry to the next island.
+                </p>
+
+                <h4 class="project-detail-heading">Plot, pets &amp; exploration</h4>
+                <p>
+                  Players purchase machines for their plots to improve ore processing,
+                  increase ore value and make selling less manual. Eggs bought with Coins
+                  hatch into pets with different stats, with rarer pets providing stronger
+                  bonuses. A pickup truck with a trailer helps transport mined resources;
+                  since players can carry only one ore at a time, the vehicle is useful for
+                  hauling larger loads and reaching difficult-to-access mining spots.
+                </p>
+
+                <h4 class="project-detail-heading">Systems implemented</h4>
+                <ul class="project-details-list">
+                  <li>Open-world map, ore spawning and deposit health</li>
+                  <li>Mining, pickaxe upgrades and equipment-gated ore</li>
+                  <li>Ore selling, Coins economy and player-owned plots</li>
+                  <li>Purchasable machinery, ore processing and value multipliers</li>
+                  <li>Egg hatching, pet inventory and pet stats</li>
+                  <li>Vehicle exploration, player-data saving and UI systems</li>
+                </ul>
+              </div>
+
               <div class="project-tags">
                 <span class="tag">Roblox Studio</span>
                 <span class="tag">Luau</span>
@@ -915,65 +1264,22 @@
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-art outland-art" aria-hidden="true"><span>04 / Outland</span></div>
+          <!-- 04: Future projects -->
+          <article class="project-card" data-category="all">
             <div class="project-info">
-              <div class="project-category">Game Development · Fortnite / UEFN</div>
-              <h3>PROJECT: OUTLAND</h3>
-              <p>
-                PROJECT: OUTLAND is an early-stage, heavily work-in-progress extraction
-                shooter being developed in UEFN. Its central idea is to combine seeded
-                generation with raid-based looting, letting each raid world be generated
-                from a seed rather than relying on one fixed layout.
-              </p>
-              <h4 class="project-detail-heading">Seeded raid worlds</h4>
-              <p>
-                The project is being designed around generated environments that give
-                raids their own layouts. Exploration is driven by searching the world for
-                lootable objects rather than simply following a fixed sequence of rooms
-                or rewards.
-              </p>
-              <h4 class="project-detail-heading">Loot generation & interaction</h4>
-              <p>
-                Players can search containers and furnishings including crates, cabinets,
-                drawers and lockers. Loot entries have individual weights. When an
-                interactable is opened, those weights are rolled to determine the items
-                generated, which are then presented in an in-game UI for the player to
-                inspect and take.
-              </p>
-              <h4 class="project-detail-heading">Extraction & persistent stash</h4>
-              <p>
-                Extraction is available at any point during a raid. Players can leave with
-                the items they have collected, then place those items into their stash to
-                keep them safe for future runs. The project is still in a very early
-                development state, so this portfolio describes its current design and
-                systems without presenting it as a finished release.
-              </p>
-              <div class="project-tags">
-                <span class="tag">UEFN</span>
-                <span class="tag">Verse</span>
-                <span class="tag">Seeded Generation</span>
-                <span class="tag">Loot Systems</span>
-                <span class="tag">Extraction Shooter</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-art future-art" aria-hidden="true"><span>05 / Next</span></div>
-            <div class="project-info">
-              <div class="project-category">Experiments & Development</div>
+              <span class="project-category">Experiments &amp; Development</span>
               <h3>Future projects</h3>
               <p>
-                A space for experiments, prototypes and future work. I continue exploring
-                new ideas, learning technologies across different development platforms
-                and testing approaches to gameplay, systems and interactive experiences.
-                More projects will be added here as they become ready to share.
+                A space for experiments, new prototypes, engine tools and upcoming worlds
+                currently in early exploration. Always testing new mechanics, optimizing
+                systems and pushing what's possible across game engines and server frameworks.
               </p>
+
               <div class="project-tags">
-                <span class="tag">Experimentation</span>
                 <span class="tag">Prototyping</span>
-                <span class="tag">Learning</span>
+                <span class="tag">Game Systems</span>
+                <span class="tag">Tools &amp; Automation</span>
+                <span class="tag">In Progress</span>
               </div>
             </div>
           </article>
@@ -982,59 +1288,145 @@
       </div>
     </section>
 
-    <section class="section container" id="about">
-      <div class="about-grid">
-        <div>
-          <div class="eyebrow">A little about me</div>
-          <div class="about-intro">
-            Curious mind.<br>
-            <em>Creative builder.</em><br>
-            Always learning.
+    <!-- MINECRAFT -->
+    <section class="mc-section section" id="minecraft">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Minecraft engineering</div>
+            <h2>Servers, plugins<br>&amp; player systems.</h2>
           </div>
+          <p>Deep-diving into the backend and gameplay work within the Minecraft ecosystem — custom Java plugins, security tooling and long-running live services.</p>
         </div>
 
-        <div class="about-text">
-          <p>
-            I enjoy building things from the ground up, whether that's
-            designing game mechanics, programming complex systems or
-            creating entire interactive environments.
-          </p>
-          <p>
-            My development interests span multiple platforms and
-            technologies. I enjoy tackling challenging problems,
-            experimenting with ideas and continuously improving
-            the quality of what I create.
-          </p>
-          <p>
-            For me, development is about more than making something
-            work. It's about making something worth experiencing.
-          </p>
+        <div class="mc-grid">
+          <article class="mc-card">
+            <h3>Custom plugin development</h3>
+            <p>
+              Java plugins written against the Paper API, covering everything from small
+              quality-of-life commands to full gameplay systems: custom event listeners,
+              command frameworks with tab completion, inventory-based GUI menus, and
+              config-driven features that can be tuned per world, per rank or per player
+              without recompiling. Player data is handled through a persistence layer so
+              balances, inventories and progress survive restarts.
+            </p>
+          </article>
 
-          <div class="skills">
-            <span class="skill">Luau</span>
-            <span class="skill">Verse</span>
-            <span class="skill">Java</span>
-            <span class="skill">Roblox Studio</span>
-            <span class="skill">Unreal Editor</span>
-            <span class="skill">Minecraft Development</span>
-            <span class="skill">Game Design</span>
-            <span class="skill">Systems Design</span>
+          <article class="mc-card">
+            <h3>Economy &amp; trading systems</h3>
+            <p>
+              A player-driven economy: direct payments, a server shop, a player order board
+              and a full auction house with purchase confirmations and item expiry. A custom
+              item framework attaches persistent data to items, letting one system handle
+              spawners, special tools, cosmetics and rank rewards instead of special-casing
+              each one.
+            </p>
+          </article>
+
+          <article class="mc-card">
+            <h3>Security &amp; anti-cheat</h3>
+            <p>
+              Dupe detection with advanced logging, item-spawn logging for staff review,
+              anti-auto-totem checks, heart obfuscation to hide exact health from client-side
+              cheats, anti-xray improvements and repeated anti-cheat consistency passes.
+              Flagged actions are logged so they can be traced rather than silently blocked.
+            </p>
+          </article>
+
+          <article class="mc-card">
+            <h3>Performance &amp; stability</h3>
+            <p>
+              Long-running servers live or die on tick time. I profile hot paths, move
+              database and file work off the main thread, cache expensive lookups, and cap
+              entity and hopper behaviour in high-traffic areas. Scheduled backups and a
+              rollback path mean mistakes are recoverable instead of catastrophic.
+            </p>
+          </article>
+
+          <article class="mc-card">
+            <h3>Discord &amp; web integration</h3>
+            <p>
+              A custom Discord bot bridges in-game chat to Discord channels, syncs ranks to
+              roles, shows rich presence, and runs a support ticket system with transcripts.
+              The server also has a live website and a Tebex webstore, so the community, the
+              store and the game all stay in sync.
+            </p>
+          </article>
+
+          <article class="mc-card">
+            <h3>Gameplay content</h3>
+            <p>
+              Ranks, kits, playtime rewards, teleport and home systems, leaderboards,
+              holograms, custom mining areas, custom spawners, parkour courses and minigames
+              like Uno and Connect 4 — all wired into the same rank and permission system so
+              new content reuses existing infrastructure.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="eyebrow">About me</div>
+            <h2 class="about-intro">
+              Curious builder, systems thinker &amp; <em>world creator.</em>
+            </h2>
+          </div>
+
+          <div class="about-text">
+            <p>
+              I focus on designing and engineering interactive systems from the ground up, working across multiple platforms to bring ambitious ideas to life. Whether I'm writing custom noise generators and steering AI in Verse for UEFN, architecting player-driven economies and security tooling in Java for Minecraft, or building progression loops in Roblox Studio, my goal is the same: creating systems that are robust, scalable, and engaging.
+            </p>
+            <p>
+              My experience spans the entire lifecycle of game and server development. From building complex persistence layers and permissions to implementing anti-cheat measures, logging, and tick-time optimization, I enjoy tackling the unglamorous technical constraints that decide whether an experience actually stays online and performs well once real players show up.
+            </p>
+            <p>
+              I love solving the behind-the-scenes challenges that make worlds feel responsive and alive: seamless chunk streaming, efficient state management, high-performance server architecture, and clean, intuitive player-facing interfaces.
+            </p>
+
+            <div class="skills">
+              <span class="skill">UEFN &amp; Verse</span>
+              <span class="skill">Java &amp; Paper API</span>
+              <span class="skill">Roblox Studio &amp; Luau</span>
+              <span class="skill">Plugin Development</span>
+              <span class="skill">Procedural Generation</span>
+              <span class="skill">Custom AI &amp; Pathfinding</span>
+              <span class="skill">Game Economy Design</span>
+              <span class="skill">Anti-cheat &amp; Security</span>
+              <span class="skill">Server Architecture</span>
+              <span class="skill">Database &amp; Persistence</span>
+              <span class="skill">Discord Bot Development</span>
+              <span class="skill">Performance Optimization</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section class="contact-section section" id="contact">
       <div class="container">
         <div class="eyebrow">Get in touch</div>
-        <h2>Have an idea?<br><em>Let's build it.</em></h2>
+        <h2>Have an idea or project<br>in mind? <em>Let's connect.</em></h2>
         <p>
-          Interested in my work or want to connect?
-          Feel free to reach out through GitHub.
+          Whether you want to talk game systems, server development, or follow along with what I'm building next, reach out below.
         </p>
-        <a class="button" href="https://github.com/IMainMining" target="_blank" rel="noopener noreferrer">
-          Find me on GitHub ↗
-        </a>
+
+        <div class="contact-links">
+          <a class="button contact-btn-white" href="https://github.com/IMainMining" target="_blank" rel="noopener noreferrer">
+            GitHub (@IMainMining) ↗
+          </a>
+          <a class="button contact-btn-outline" href="https://www.youtube.com/@vnc5rtrd" target="_blank" rel="noopener noreferrer">
+            YouTube (@vnc5rtrd) ↗
+          </a>
+          <button type="button" class="button contact-btn-outline" onclick="copyDiscord(this)">
+            Discord: <span id="discord-text">poon4311.</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1042,10 +1434,217 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 IMainMining. Built with curiosity.</span>
+      <span>© 2026 IMainMining. Built with crisp orange &amp; white energy.</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
+
+  <script>
+    /* ---------------------------------------------------------
+       Scroll-reactive orange bubble field
+    --------------------------------------------------------- */
+    (function () {
+      const canvas = document.getElementById('bubble-field');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const PALETTE = [
+        [255, 85, 0],
+        [255, 107, 0],
+        [255, 138, 0],
+        [255, 176, 32],
+        [255, 120, 78]
+      ];
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let bubbles = [];
+      let scrollY = window.scrollY || 0;
+      let targetScroll = scrollY;
+      let lastTime = 0;
+
+      function makeBubble(belowViewport) {
+        const color = PALETTE[(Math.random() * PALETTE.length) | 0];
+        return {
+          x: Math.random(),
+          y: belowViewport ? 1.15 + Math.random() * 0.35 : Math.random(),
+          radius: 18 + Math.random() * 85,
+          depth: 0.05 + Math.random() * 0.35,
+          rise: 0.005 + Math.random() * 0.018,
+          sway: 0.6 + Math.random() * 2.0,
+          phase: Math.random() * Math.PI * 2,
+          color: color,
+          alpha: 0.15 + Math.random() * 0.25
+        };
+      }
+
+      function buildBubbles() {
+        const area = width * height;
+        const count = Math.max(16, Math.min(70, Math.round(area / 22000)));
+        bubbles = [];
+        for (let i = 0; i < count; i++) {
+          bubbles.push(makeBubble(false));
+        }
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildBubbles();
+        render(0, performance.now());
+      }
+
+      function drawBubble(ctx, x, y, r, color, alpha) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha * 0.12})`;
+        ctx.fill();
+
+        ctx.lineWidth = Math.max(1, r * 0.04);
+        ctx.strokeStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha * 1.2})`;
+        ctx.stroke();
+
+        const hlX = x - r * 0.35;
+        const hlY = y - r * 0.35;
+        const hlR = r * 0.15;
+        const grad1 = ctx.createRadialGradient(hlX, hlY, 0, hlX, hlY, hlR);
+        grad1.addColorStop(0, `rgba(255, 255, 255, ${alpha * 2.5})`);
+        grad1.addColorStop(1, `rgba(255, 255, 255, 0)`);
+        ctx.beginPath();
+        ctx.arc(hlX, hlY, hlR, 0, Math.PI * 2);
+        ctx.fillStyle = grad1;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.8, Math.PI * 0.2, Math.PI * 0.6);
+        ctx.lineWidth = r * 0.06;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 1.5})`;
+        ctx.stroke();
+      }
+
+      function render(dt, now) {
+        ctx.clearRect(0, 0, width, height);
+
+        const pad = 200;
+        const span = height + pad * 2;
+
+        for (let i = 0; i < bubbles.length; i++) {
+          const b = bubbles[i];
+
+          if (!reduceMotion) {
+            b.y -= b.rise * dt;
+            if (b.y < -0.25) {
+              bubbles[i] = makeBubble(true);
+              continue;
+            }
+          }
+
+          const sway = reduceMotion ? 0 : Math.sin(b.phase + now * 0.0004) * b.sway * 14;
+
+          const x = b.x * width + sway;
+          let y = b.y * height - scrollY * b.depth + pad;
+          y = ((y % span) + span) % span - pad;
+
+          drawBubble(ctx, x, y, b.radius, b.color, b.alpha);
+        }
+      }
+
+      function loop(now) {
+        if (!lastTime) lastTime = now;
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        scrollY += (targetScroll - scrollY) * 0.12;
+        render(dt, now);
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('orientationchange', resize, { passive: true });
+
+      window.addEventListener('scroll', function () {
+        targetScroll = window.scrollY || 0;
+        if (reduceMotion) {
+          scrollY = targetScroll;
+          render(0, performance.now());
+        }
+      }, { passive: true });
+
+      resize();
+
+      if (!reduceMotion) {
+        requestAnimationFrame(loop);
+      }
+    })();
+
+    /* ---------------------------------------------------------
+       Collapsible technical breakdown sections
+    --------------------------------------------------------- */
+    function toggleBreakdown(btn) {
+      const panel = btn.nextElementSibling;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      btn.querySelector('span:first-child').textContent = isExpanded
+        ? 'Read Technical Breakdown'
+        : 'Hide Technical Breakdown';
+      panel.classList.toggle('open', !isExpanded);
+    }
+
+    /* ---------------------------------------------------------
+       Category filter tabs
+    --------------------------------------------------------- */
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter || category === 'all') {
+            card.classList.remove('hidden-card');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    /* ---------------------------------------------------------
+       One-click copy Discord username
+    --------------------------------------------------------- */
+    function copyDiscord(btn) {
+      const label = document.getElementById('discord-text');
+      const temp = document.createElement('textarea');
+      temp.value = 'poon4311.';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        label.textContent = 'Copied!';
+        setTimeout(() => {
+          label.textContent = 'poon4311.';
+        }, 1800);
+      } catch (e) {
+        console.error('Copy failed', e);
+      }
+      document.body.removeChild(temp);
+    }
+  </script>
 
 </body>
 </html>
